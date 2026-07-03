@@ -37,11 +37,16 @@ def main():
         for thing in drawable:
             thing.draw(screen)
         pygame.display.update()
-        for rock in asteroids:
-            if rock.collides_with(player1):
+        for asteroid in asteroids:
+            if asteroid.collides_with(player1):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.split()
+                    shot.kill()
         dt = asteroids_clock.tick(60)/1000
         
         for event in pygame.event.get():
