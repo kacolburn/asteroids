@@ -4,6 +4,7 @@ from constants import *
 from circleshape import *
 from player import *
 from asteroid import *
+from shot import *
 from logger import log_state, log_event
 from asteroidfield import AsteroidField
 
@@ -16,8 +17,10 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
+    Shot.containers = (shots, updatable, drawable)
     AsteroidField.containers = (updatable)
     game_field = AsteroidField()
     dt = 0.0
